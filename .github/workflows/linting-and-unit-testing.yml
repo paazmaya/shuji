@@ -34,6 +34,7 @@ jobs:
       uses: chainguard-actions/actions-setup-node@0fc7fd914070e07cca22606e4cab3cfeaf43711d # v7.1.0
       with:
         node-version: '24.x'
+        cache: npm
 
     - name: Install Node.js dependencies
       run: npm ci --ignore-scripts
@@ -47,6 +48,10 @@ jobs:
     - name: Upload code coverage to codecov
       # https://github.com/chainguard-actions/codecov-codecov-action
       uses: chainguard-actions/codecov-codecov-action@4e95a2ab133962d45d778e4ce39d1e21e4e536de # v7.1.1
+      # Stop on verification or upload errors without failing the job.
+      continue-on-error: true
       with:
         token: ${{ secrets.CODECOV_TOKEN }}
+        version: v11.3.2
+        fail_ci_if_error: true
         files: coverage.lcov

@@ -38,3 +38,4 @@ flow
 memwatch.*
 
 .DS_Store
+.vscode/
