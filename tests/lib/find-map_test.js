@@ -94,7 +94,7 @@ tape('findMap - code file pointing to missing map file returns false', (test) =>
 
   const tmpCode = 'tmp/missing-map-test.js';
   fs.mkdirSync('tmp', { recursive: true });
-  fs.writeFileSync(tmpCode, 'console.log(1);\n//# sourceMappingURL=nonexistent-map.js.map\n');
+  fs.writeFileSync(tmpCode, 'console.log(1);\n//# sourceMappingURL=nonexistent.js.map\n');
 
   const content = findMap(tmpCode, { verbose: true });
   test.equal(content, false, 'Returns false when external map file cannot be accessed');

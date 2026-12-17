@@ -10,7 +10,7 @@
   "scripts": {
     "lint": "oxlint",
     "test": "c8 --exclude tests --exclude tmp tape tests/*_test.js tests/lib/*_test.js && rm -rf tmp",
-    "coverage": "c8 --exclude tests --exclude tmp report --reporter=text-lcov > coverage.lcov"
+    "coverage": "c8 report --check-coverage --lines 99 --reporter=text && c8 report --reporter=text-lcov > coverage.lcov"
   },
   "repository": {
     "type": "git",

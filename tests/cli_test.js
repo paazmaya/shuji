@@ -129,3 +129,11 @@ tape('cli should output version with verbose flag', (test) => {
     test.ok(stdout.includes(`${pkg.name} v${pkg.version}`), 'Verbose version includes package name');
   });
 });
+
+tape('cli rejects invalid options', (test) => {
+  test.plan(1);
+
+  execFile('node', [binary, '--not-an-option'], null, (error, stdout, stderr) => {
+    test.ok(error && stderr.includes('Invalid option'), 'Invalid option exits with an error');
+  });
+});

@@ -11,6 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import tape from 'tape';
+import fsExtra from 'fs-extra';
 
 import writeSources from '../../lib/write-sources.js';
 
@@ -63,4 +64,29 @@ tape('writeSources - skips existing file', (test) => {
   writeSources(filename, content2, outdir, options);
   const fileContent = fs.readFileSync(targetPath, 'utf8');
   test.equal(fileContent, content1, 'File content was not overwritten');
+});
+
+tape('writeSources - reports write failures', (test) => {
+  test.plan(2);
+
+  const original = fsExtra.writeFileSync;
+  fsExtra.writeFileSync = () => {
+    throw new Error('simulated write failure');
+  };
+  const messages = [];
+  const originalError = console.error;
+  console.error = (message) => messages.push(message);
+
+  try {
+    writeSources('failed.js', 'content', `tmp/write-failure-${Date.now()}`, {
+      verbose: false
+    });
+  }
+  finally {
+    fsExtra.writeFileSync = original;
+    console.error = originalError;
+  }
+
+  test.ok(messages.some((message) => message.startsWith('Error while trying to write')));
+  test.ok(messages.includes('simulated write failure'));
 });
