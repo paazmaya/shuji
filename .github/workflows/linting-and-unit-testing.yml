@@ -31,7 +31,7 @@ jobs:
         persist-credentials: false
 
     - name: Use Node.js v24
-      uses: chainguard-actions/actions-setup-node@0fc7fd914070e07cca22606e4cab3cfeaf43711d # v7.1.0
+      uses: chainguard-actions/actions-setup-node@e48c216084bced86b5920cab79ca959830ec540e # v7.2.0
       with:
         node-version: '24.x'
         cache: npm
