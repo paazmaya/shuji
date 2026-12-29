@@ -21,7 +21,7 @@ permissions: {}
 jobs:
   build:
 
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     permissions:
       contents: read
 
@@ -47,7 +47,7 @@ jobs:
 
     - name: Upload code coverage to codecov
       # https://github.com/chainguard-actions/codecov-codecov-action
-      uses: chainguard-actions/codecov-codecov-action@4e95a2ab133962d45d778e4ce39d1e21e4e536de # v7.1.1
+      uses: chainguard-actions/codecov-codecov-action@557a09aae97a3d0535b3d0e40c170356ac72aed5 # v7.2.0
       # Stop on verification or upload errors without failing the job.
       continue-on-error: true
       with:
