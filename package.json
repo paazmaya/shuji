@@ -2,15 +2,31 @@
   "name": "shuji",
   "version": "0.8.0",
   "description": "Reverse engineering JavaScript and CSS sources from sourcemaps",
-  "main": "index.js",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
   "type": "module",
   "bin": {
-    "shuji": "bin/shuji.js"
+    "shuji": "./dist/bin/shuji.js"
   },
   "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "npm run clean && tsc -p tsconfig.json && node -e \"require('node:fs').chmodSync('dist/bin/shuji.js', 0o755)\"",
+    "prepack": "npm run build",
+    "typecheck": "npm run build && tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json",
     "lint": "oxlint",
-    "test": "c8 --exclude tests --exclude tmp tape tests/*_test.js tests/lib/*_test.js && rm -rf tmp",
-    "coverage": "c8 report --check-coverage --lines 99 --reporter=text && c8 report --reporter=text-lcov > coverage.lcov"
+    "pretest": "node -e \"require('node:fs').rmSync('tmp', { recursive: true, force: true })\" && npm run build",
+    "test": "node --experimental-strip-types --test tests/*.test.ts tests/lib/*.test.ts",
+    "coverage": "npm run pretest && c8 --all --include 'dist/**/*.js' --exclude 'dist/bin/**' --check-coverage --lines 99 --statements 99 --functions 99 --reporter=text --reporter=lcov node --experimental-strip-types --test tests/*.test.ts tests/lib/*.test.ts",
+    "probe:node": "node scripts/probe-runtimes.mjs node",
+    "probe:bun": "node scripts/probe-runtimes.mjs bun",
+    "probe:deno": "node scripts/probe-runtimes.mjs deno",
+    "probe:runtimes": "npm run probe:node && npm run probe:bun && npm run probe:deno"
   },
   "repository": {
     "type": "git",
@@ -22,10 +38,7 @@
     "engineering"
   ],
   "files": [
-    "bin",
-    "lib",
-    "npm-shrinkwrap.json",
-    "index.js"
+    "dist"
   ],
   "author": {
     "name": "Juga Paazmaya",
@@ -41,13 +54,13 @@
   },
   "homepage": "https://github.com/paazmaya/shuji",
   "dependencies": {
-    "fs-extra": "11.4.1",
     "optionator": "0.9.4",
     "source-map": "0.8.0"
   },
   "devDependencies": {
+    "@types/node": "26.6.6",
     "c8": "12.0.0",
     "oxlint": "1.99.0",
-    "tape": "5.11.0"
+    "typescript": "5.9.3"
   }
 }

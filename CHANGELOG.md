@@ -5,6 +5,20 @@ It follows the guidance from https://keepachangelog.com/en/1.0.0/.
 
 ## Unreleased
 
+- Convert the library and CLI from JavaScript to strict TypeScript ESM with
+  emitted declarations, declaration maps, and source maps
+- Await all source-map work in the CLI and return a non-zero status on
+  processing failures
+- Remove `fs-extra`, make normal debug output verbose-only, and reliably
+  destroy source-map consumers
+- Strengthen safe-path handling and output collision behavior for POSIX and
+  Windows path forms
+- Replace Tape with TypeScript `node:test`; 42 tests enforce 100% line,
+  statement, and function coverage with at least 99% thresholds
+- Add repeatable Node.js, Bun, and Deno API/CLI probes to the existing CI job,
+  reusing its checkout, dependency installation, and build
+- Ignore generated `dist` in source control and document the explicit
+  build-before-pack/publish flow required by `ignore-scripts=true`
 - Migrate linting from ESLint to Oxlint with nursery rules enabled
 - Remove ESLint, eslint-config-paazmaya, eslint-plugin-n, and @babel/eslint-parser dependencies
 - Minimum supported Node.js version lifted from `14.15.0` to `24.12.0`

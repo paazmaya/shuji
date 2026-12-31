@@ -1,5 +1,6 @@
 *.lcov
 tmp
+dist/
 .sass-cache
 
 # Logs

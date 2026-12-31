@@ -1,0 +1,2 @@
+# The package.json "files" allowlist controls the published contents.
+# This file prevents npm from reusing .gitignore and excluding generated dist/.
